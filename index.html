@@ -1,0 +1,105 @@
+<!--
+  Sube estos archivos a Vercel o Netlify arrastrando la carpeta que los contiene.
+  SPA temática Cinnamoroll — ¿Quieres ser mi novia?
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Una pregunta muy especial con Cinnamoroll 💕">
+  <title>¿Quieres ser mi novia? 🎀</title>
+
+  <!-- Tipografía kawaii -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Capa de fondo con GIF de Cinnamoroll (cambia al celebrar) -->
+  <div class="bg-layer" aria-hidden="true">
+    <img
+      class="bg-gif"
+      id="bg-gif"
+      src="https://media.giphy.com/media/Yb5F638CFgnhR8lnPs/giphy.gif"
+      alt=""
+      loading="eager"
+    >
+  </div>
+
+  <!-- Overlay glassmorphism -->
+  <div class="glass-overlay" aria-hidden="true"></div>
+
+  <!-- Nubes decorativas en las esquinas -->
+  <div class="cloud cloud--tl" aria-hidden="true">☁️</div>
+  <div class="cloud cloud--tr" aria-hidden="true">☁️</div>
+  <div class="cloud cloud--bl" aria-hidden="true">☁️</div>
+  <div class="cloud cloud--br" aria-hidden="true">☁️</div>
+
+  <!-- Contenedor de partículas flotantes (corazones y brillos) -->
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <!-- Canvas para confeti de celebración -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="app">
+    <!-- Pantalla principal: pregunta -->
+    <section class="card" id="main-card" aria-labelledby="card-title">
+      <span class="card__corner card__corner--tl" aria-hidden="true">💕</span>
+      <span class="card__corner card__corner--tr" aria-hidden="true">💕</span>
+      <span class="card__corner card__corner--bl" aria-hidden="true">💖</span>
+      <span class="card__corner card__corner--br" aria-hidden="true">💖</span>
+      <h1 class="card__intro" id="card-title">🎀 Cinnamoroll tiene una pregunta...</h1>
+      <p class="card__question">¿Caling quieres ser mi novia?</p>
+
+      <div class="card__buttons">
+        <button type="button" class="btn btn--yes" id="btn-yes">¡Sí! 💕</button>
+        <!-- Espacio reservado para alinear el botón No al cargar -->
+        <span class="btn-no-placeholder" id="btn-no-placeholder" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- Pantalla de celebración (oculta inicialmente) -->
+    <section class="celebration" id="celebration" hidden aria-live="polite">
+      <div class="celebration__gif-wrap">
+        <img
+          class="celebration__gif"
+          src="https://media.giphy.com/media/0ewXlZDMxpUtr6AOTg/giphy.gif"
+          alt="Cinnamoroll feliz bailando"
+          loading="eager"
+        >
+      </div>
+      <h2 class="celebration__title">¡Qué bendición!</h2>
+      <p class="celebration__subtitle">Te quiero muchísimo corazon✨🐾</p>
+    </section>
+  </main>
+
+  <!-- Botón "No" con position: fixed para teletransporte -->
+  <button type="button" class="btn btn--no" id="btn-no">No 😅</button>
+
+  <!-- Audio opcional: reemplaza la URL con un MP3 propio de "Animals" si lo prefieres -->
+  <audio id="celebration-audio" loop preload="none"></audio>
+
+  <!-- Reproductor YouTube oculto para Animals — Maroon 5 -->
+  <div class="youtube-hidden" id="youtube-container" aria-hidden="true">
+    <!-- <iframe
+      id="youtube-player"
+      title="Animals — Maroon 5"
+      allow="autoplay; encrypted-media"
+      allowfullscreen
+    ></iframe> -->
+    <iframe
+      id="youtube-player"
+      src="https://www.youtube.com/embed/qpg__9I7TQg?enablejsapi=1"
+      title="Animals — Maroon 5"
+      allow="autoplay; encrypted-media"
+      allowfullscreen
+    ></iframe>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
